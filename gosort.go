@@ -1,5 +1,5 @@
 // Susshruth Chandhra Gnan Pothula 251ADB006
-// Resources used: Go math package docs (pkg.go.dev/math)
+// Resources used: Go math package docs (pkg.go.dev/math), Chatgpt Go AI chat link: https://chatgpt.com/share/6b21ca8f-88a0-83ed-b886-277ada061deb, https://go.dev/tour/moretypes/7, https://gobyexample.com/waitgroups, https://gobyexample.com/errors
 
 package main
 
@@ -24,6 +24,8 @@ const (
 // ChunkCount returns how many chunks n numbers are split into:
 // ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
 func ChunkCount(n int) int {
+	// AI (ChatGPT Go): prompt "the assignment says chunkcount should return ceil(sqrt(n) but never fewer than 4. explain what ceil means here with a few examples." Link: https://chatgpt.com/share/6b21ca8f-88a0-83ed-b886-277ada061deb
+	//   I used the explanation of rounding up with ceil.
 	k := int(math.Ceil(math.Sqrt(float64(n))))
 	if k < 4 {
 		return 4
@@ -34,6 +36,8 @@ func ChunkCount(n int) int {
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
 // Chunk sizes differ by at most 1, and the larger chunks come first.  (grade 5)
 func SplitChunks(nums []int, k int) [][]int {
+	// Website: https://go.dev/tour/moretypes/7
+	//   I used it for taking sub-slices with nums[start:end].
 	size := len(nums) / k
 	extra := len(nums) % k // I give one more number to the first "extra" chunks
 	chunks := make([][]int, k)
@@ -51,6 +55,8 @@ func SplitChunks(nums []int, k int) [][]int {
 
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
 func MergeTwo(a, b []int) []int {
+	// AI (ChatGPT Go): prompt "I understand that both slices are already sorted but exactly can I combine them without sorting everything again? give an example" Link: https://chatgpt.com/share/6b21ca8f-88a0-83ed-b886-277ada061deb
+	//   I used the idea of walking both slices with two indexes.
 	result := make([]int, 0, len(a)+len(b))
 	i, j := 0, 0
 	for i < len(a) && j < len(b) {
@@ -91,6 +97,8 @@ func MergeAll(chunks [][]int) []int {
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
 // and returns only after all of them have finished.                   (grade 8)
 func SortChunks(chunks [][]int, sortFn func([]int)) {
+	// Website: https://gobyexample.com/waitgroups
+	//   I used the WaitGroup pattern (Add, Done, Wait).
 	var wg sync.WaitGroup
 	for _, chunk := range chunks {
 		wg.Add(1)
@@ -117,6 +125,8 @@ func ConcurrentSort(nums []int) []int {
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
 func ParseNumbers(text string) ([]int, error) {
+	// Website: https://gobyexample.com/errors
+	//   I used it for returning an error with fmt.Errorf.
 	var nums []int
 	lines := strings.Split(text, "\n")
 	for i, line := range lines {
