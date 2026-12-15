@@ -32,7 +32,7 @@ func ChunkCount(n int) int {
 // Chunk sizes differ by at most 1, and the larger chunks come first.  (grade 5)
 func SplitChunks(nums []int, k int) [][]int {
 	size := len(nums) / k
-	extra := len(nums) % k // the first "extra" chunks get one more number
+	extra := len(nums) % k // I give one more number to the first "extra" chunks
 	chunks := make([][]int, k)
 	start := 0
 	for i := 0; i < k; i++ {
@@ -59,7 +59,7 @@ func MergeTwo(a, b []int) []int {
 			j++
 		}
 	}
-	// whatever is left in one of them is already sorted
+	// whatever is left in a or b is already sorted, so I just add it
 	result = append(result, a[i:]...)
 	result = append(result, b[j:]...)
 	return result
@@ -103,8 +103,12 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 // using ChunkCount, SplitChunks, SortChunks (with SortChunk) and MergeAll.
 // nums itself must not change.                                        (grade 9)
 func ConcurrentSort(nums []int) []int {
-	// TODO
-	return nil
+	// I copy nums first, because the chunks share memory with it
+	numsCopy := make([]int, len(nums))
+	copy(numsCopy, nums)
+	chunks := SplitChunks(numsCopy, ChunkCount(len(numsCopy)))
+	SortChunks(chunks, SortChunk)
+	return MergeAll(chunks)
 }
 
 // ParseNumbers reads one integer per line from text. Blank lines are
